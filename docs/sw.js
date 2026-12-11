@@ -1,11 +1,46 @@
-// version fbb4e46aa9
-const C='prep-v4',IMGS=["https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/bltdc5651e1a2636c10/65482b10ecbd1c040a7ed2be/chicken-rice-and-bean-bowl-recipe-header.jpg?width=480&quality=70","https://www.recipetineats.com/tachyon/2017/04/Chicken-Fajitas_8.jpg?w=480","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/blt2aeb8cde5433e78d/655edf2b753911012cd0432e/gyros-chicken-bowls-recipe-header.jpg?width=480&quality=70","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/blted8c3f3d3d2287af/65482bf4077aca040a534a04/pesto-chicken-chickpea-pasta-recipe-header.jpg?width=480&quality=70","https://www.recipetineats.com/tachyon/2018/08/Chow-Mein_1.jpg?w=480","https://www.recipetineats.com/tachyon/2019/03/Best-easy-Chicken-Curry_5.jpg?w=480","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/bltc6bdbd74c4ad4ac2/66cc166a5a70e52c552651c2/smokey-bean-and-beef-burrito-bowl-recipe-header.jpg?width=480&quality=70","https://www.recipetineats.com/tachyon/2018/07/Spaghetti-Bolognese.jpg?w=480","https://www.recipetineats.com/tachyon/2016/06/Chili-Con-Carne_8.jpg?w=480","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/blt64c7ac7930a5079f/66cc22d7fb244ed666700ad7/vegeful-beef-rissoles-with-sweet-potato-mash-recipe-header.jpg?width=480&quality=70","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/blt93b23bd418a7863c/65482b6b2f9d92040a177791/italian-meatball-pasta-with-green-salad-recipe-header.jpg?width=480&quality=70","https://www.recipetineats.com/tachyon/2026/10/Smashed-Beef-Koftas-with-Yogurt-Sauce-2.jpg?w=480","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/bltcedb741715e6f245/6630676ab8b5ce0d1ddc4df2/Turkey-and-lentil-kofta-base.webp?width=480&quality=70","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/blt779af3a1bbfb8ec6/65482bfbb3460c040a0af94a/one-pan-honey-soy-meatball-bake-recipe-header.jpeg?width=480&quality=70","https://www.recipetineats.com/tachyon/2023/03/Baked-sausage-with-lentils_9.jpg?w=480","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/bltb07299ef2adc6514/66d7c4e13206d0a2bcc47d9d/veggie-ful-tuna-pasta-bake-recipe-header.jpg?width=480&quality=70","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/blte5faf887ce53fca0/65c564a3245ed92cd49106cf/Salmon-and-rice-lunch-bowl-header.jpg?width=480&quality=70","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/bltf23d2fc0f4e072b7/65482c05ecbd1c040a7ed2db/pumpkin-and-tofu-satay-recipe-header.jpg?width=480&quality=70","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/blt0dd264b7e3f237dc/670c512c0ecf4926e4700b38/Honey_soy_tofu_noodle_stir-fry_HERO.jpg?width=480&quality=70","https://www.recipetineats.com/tachyon/2019/09/Chicken-fried-rice-copy.jpg?w=480","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/blt91da6c9e827365dc/66d7c953d8eb6a64603dde4d/grilled-chicken-salad-bowl-with-tahini-dressing-recipe-header.jpg?width=480&quality=70","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/bltf0cf98ba9cd0e7e1/656e81f5dc491b021df9549b/greek-tuna-salad-jars-recipe-header.jpg?width=480&quality=70","https://www.recipetineats.com/tachyon/2017/05/Mexican-Chicken-Salad-4.jpg?w=480","https://www.recipetineats.com/tachyon/2015/06/Chili-Lime-Salmon-Overhead.jpg?w=480","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/blt23a83cc3cb0feb35/66d92f3f1be6e16e89246e7f/asian-tofu-rice-salad-recipe-header.jpg?width=480&quality=70","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/bltd8c20baa9170c9fa/655aa1df3133db1c3a911214/tandoori-chicken-tray-bake-1920x1281.jpg?width=480&quality=70","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/blt18a115c6a218ad30/65482be586da6f040a437559/one-pan-mexican-chicken-with-tortilla-crisps-recipe-header.jpg?width=480&quality=70","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/bltfd4cd52e142b5204/65482cc361070f040a26e5ca/taco-chicken-bowls-recipe-header.jpg?width=480&quality=70","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/blt40071a4cf0ab9d22/69672d6311495d0008e17e08/Greek_style_beef_bowl_1200x600px.jpg?width=480&quality=70","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/bltd24042fa02b1dd69/6695c7a8ec61e98028bfd925/Tikka-meatball-curry.jpg?width=480&quality=70","https://www.recipetineats.com/tachyon/2016/04/Queema-Indian-Curried-Beef-Mince_3.jpg?w=480","https://www.recipetineats.com/tachyon/2017/05/Asian-beef-Bowls.jpg?w=480","https://www.recipetineats.com/tachyon/2015/11/Vietnamese-Ground-Pork-Bowls_7.jpg?w=480","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/bltafb7e3dabce884ce/66d7ca43d8eb6a7b653dde50/Indian-Chicken-Curry-Bake_1.jpg?width=480&quality=70","https://www.recipetineats.com/tachyon/2018/02/Beef-Rice_7.jpg?w=480","https://www.recipetineats.com/tachyon/2020/10/Poached-Eggs.jpg?w=480","https://images.contentstack.io/v3/assets/blt8a393bb3b76c0ede/blt2feb55020205a957/65482b6bb3460c040a0af93e/hot-oats-recipe-header.jpg?width=480&quality=70"];
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png'].map(u=>new Request(u,{cache:'reload'})))
- .then(()=>Promise.all(IMGS.map(u=>fetch(u,{mode:'no-cors'}).then(r=>c.put(u,r)).catch(()=>{}))))))});
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
- const own=new URL(e.request.url).origin===location.origin,key=own?e.request.url.split(/[?#]/)[0]:e.request; // one saved copy per page
- e.respondWith(caches.open(C).then(async c=>{const hit=await c.match(key);
-  if(hit&&!own)return hit;
-  // own files: ask GitHub to revalidate, otherwise its 10-minute cache hands back the old version
-  const net=fetch(own?new Request(key,{cache:'no-cache'}):e.request).then(r=>{if(r.ok||r.type==='opaque')c.put(key,r.clone());return r}).catch(()=>hit);return hit||net}))});
+/* Service worker. Bump VERSION on every deploy: that changes this file, which is what makes phones
+   fetch the new app and show the "Updated, reload" notice. */
+const VERSION = 'prepapp-v1';
+const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'weeks/index.json'];
+
+self.addEventListener('install', e => {
+  // No skipWaiting here: the page asks for it when the user taps "Reload", so a recipe is never reloaded mid-cook.
+  e.waitUntil((async () => {
+    // One-time hand-over from the old Aldi Prep Planner (cache 'prep-v4'): take over straight away so its
+    // page reloads into this app. After that, updates wait for the user to tap "Reload".
+    if (await caches.has('prep-v4')) self.skipWaiting();
+    const c = await caches.open(VERSION);
+    await c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })));
+    try {
+      const idx = await (await fetch('weeks/index.json', { cache: 'reload' })).json();
+      const names = (Array.isArray(idx) ? idx : idx.weeks || []).map(n => String(n).replace(/\.json$/, ''));
+      await Promise.all(names.map(n => c.add(new Request(`weeks/${n}.json`, { cache: 'reload' })).catch(() => {})));
+    } catch (err) { /* a bad index must not block the install */ }
+  })());
+});
+
+self.addEventListener('activate', e => e.waitUntil(
+  caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k.startsWith('prep')).map(k => caches.delete(k)))).then(() => self.clients.claim())
+));
+
+self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
+
+// Cache first, then refresh in the background.
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  const nav = req.mode === 'navigate';
+  const key = nav ? new Request('index.html') : req;          // ?date=... and ./ all use the one cached page
+  e.respondWith((async () => {
+    const c = await caches.open(VERSION);
+    const hit = await c.match(key, { ignoreSearch: true });
+    const net = fetch(nav ? new Request('index.html', { cache: 'no-cache' }) : new Request(req, { cache: 'no-cache' }))
+      .then(r => { if (r.ok) c.put(key, r.clone()); return r; })
+      .catch(() => null);
+    if (hit) { e.waitUntil(net); return hit; }
+    return (await net) || Response.error();
+  })());
+});
