@@ -1,0 +1,254 @@
+{
+  "weekStart": "2027-01-31",
+  "title": "Week 8",
+  "notes": "From last week: Mince 300 g left, buy 500 g. Rice 200 g left, buy 1 kg. Pasta 260 g left, buy 500 g. Passata 0 g left, buy 700 g. Eat every meal within 2 days of cooking.",
+  "meals": {
+    "sun": {
+      "lunch": "Beef bowl, fresh",
+      "dinner": "At your girlfriend's"
+    },
+    "mon": {
+      "lunch": "Chicken and rice",
+      "dinner": "Beef bowl"
+    },
+    "tue": {
+      "lunch": "Chicken and rice",
+      "dinner": "Chicken pasta"
+    },
+    "wed": {
+      "lunch": "Beef bowl",
+      "dinner": "Chicken pasta"
+    },
+    "thu": {
+      "lunch": "Beef bowl",
+      "dinner": "Chicken and rice"
+    },
+    "fri": {
+      "lunch": "Chicken pasta",
+      "dinner": "Chicken and rice"
+    },
+    "sat": {
+      "lunch": "Chicken pasta",
+      "dinner": "Chicken and rice"
+    }
+  },
+  "daily": [
+    "Breakfast: 1 slice of bread, 3 eggs",
+    "Banana, apple, 1 Chobani Fit pot and the shake. About 1,875 cal and 163 g protein a day."
+  ],
+  "reheat": [
+    "Reheat covered with a splash of water until steaming hot.",
+    "Add 100 g cottage cheese, ¼ avocado and 3 jalapeño slices to beef bowls after reheating.",
+    "Skipped a meal? Freeze its container the same day, without the cottage cheese or avocado, and thaw it overnight in the fridge."
+  ],
+  "shop": [
+    {
+      "store": "Aldi",
+      "item": "Extra lean beef mince",
+      "qty": "1 x 500 g",
+      "note": "Use the frozen mince first (300 g in the freezer). 600 g used. Freeze the spare 200 g in 200 g bag after Sunday."
+    },
+    {
+      "store": "Aldi",
+      "item": "Cottage cheese",
+      "qty": "1 x 500 g tub",
+      "note": "400 g used"
+    },
+    {
+      "store": "Aldi",
+      "item": "Sweet potato",
+      "qty": "800 g"
+    },
+    {
+      "store": "Aldi",
+      "item": "Avocado",
+      "qty": "1"
+    },
+    {
+      "store": "Aldi",
+      "item": "Passata",
+      "qty": "1 jar (700 g)",
+      "note": "400 g used. 0 g left from last week: use it first"
+    },
+    {
+      "store": "Aldi",
+      "item": "Free range eggs",
+      "qty": "2 dozen",
+      "note": "21 used"
+    },
+    {
+      "store": "Aldi",
+      "item": "Bananas",
+      "qty": "7"
+    },
+    {
+      "store": "Aldi",
+      "item": "Apples",
+      "qty": "7"
+    },
+    {
+      "store": "Coles or Woolworths",
+      "item": "Chicken breast",
+      "qty": "1.6 kg"
+    },
+    {
+      "store": "Coles or Woolworths",
+      "item": "Frozen mixed veg",
+      "qty": "1 kg bag",
+      "note": "950 g used"
+    },
+    {
+      "store": "Coles or Woolworths",
+      "item": "White rice",
+      "qty": "1 kg bag",
+      "note": "400 g used. 200 g left from last week: use it first"
+    },
+    {
+      "store": "Coles or Woolworths",
+      "item": "Dry pasta",
+      "qty": "1 x 500 g pack",
+      "note": "320 g used. 260 g left from last week: use it first"
+    },
+    {
+      "store": "Coles or Woolworths",
+      "item": "Chobani Fit pots",
+      "qty": "7"
+    },
+    {
+      "store": "Coles or Woolworths",
+      "item": "Bread",
+      "qty": "1 loaf"
+    },
+    {
+      "store": "Coles or Woolworths",
+      "item": "Protein powder",
+      "qty": "7 scoops"
+    }
+  ],
+  "pantry": [
+    "Olive oil (4 tsp)",
+    "Taco seasoning, 2 sachets",
+    "Sliced jalapeños, 1 jar",
+    "Salt and garlic powder",
+    "Rice box flavours: soy sauce, garlic, curry paste, sriracha, 1 to 2 limes"
+  ],
+  "reminders": [
+    {
+      "day": "mon",
+      "text": "If you froze Tuesday's chicken and mince, move them to the fridge tonight."
+    },
+    {
+      "day": "wed",
+      "text": "Move Thursday's 900 g of frozen chicken from the freezer to the fridge."
+    },
+    {
+      "day": "sat",
+      "text": "Move the frozen mince (200 g bag) to the fridge for Sunday's cook."
+    }
+  ],
+  "cook": {
+    "sun": {
+      "title": "Batch 1",
+      "makes": "2 beef bowls and 2 chicken and rice boxes",
+      "feeds": "Sun lunch, Mon lunch, Mon dinner, Tue lunch",
+      "minutes": 45,
+      "before": [
+        "Use the frozen mince first: 300 g from the freezer (it should have thawed in the fridge overnight).",
+        "Freeze Thursday's chicken: 900 g in three 300 g bags.",
+        "Tuesday's 300 g chicken and 300 g mince stay in the fridge if the use-by date is Wednesday or later. If not, freeze them and thaw on Monday night."
+      ],
+      "need": [
+        "Chicken breast 400 g",
+        "Beef mince 300 g (300 g frozen)",
+        "Sweet potato 400 g",
+        "Frozen mixed veg 220 g",
+        "Dry rice 160 g",
+        "Olive oil 1 tsp",
+        "Taco seasoning 1½ tbsp",
+        "Salt and garlic powder",
+        "To top the bowls: cottage cheese 200 g",
+        "Avocado (half)",
+        "Jalapeños 6 slices"
+      ],
+      "steps": [
+        "Oven to 200°C. Put 160 g dry rice in the rice cooker.",
+        "Sweet potato: toss 400 g in 2 cm cubes with 1 tsp olive oil, ¼ tsp salt and ¼ tsp garlic powder. Roast on a tray for about 20 minutes, flipping halfway.",
+        "Chicken: put 400 g raw breast on a lined tray (cut thick breasts in half). Bake alongside the sweet potato for 20 to 25 minutes.",
+        "Veg: airfry 220 g frozen veg at 200°C for about 10 minutes.",
+        "Mince: brown 300 g in a hot pan over medium-high heat for about 7 minutes, breaking it up. Stir in 1½ tbsp taco seasoning and 1 tbsp water and simmer about 90 seconds until nearly dry.",
+        "Rice boxes: for each of 2 boxes, 200 g cooked rice, 150 g cooked chicken and 110 g veg. Flavour with soy sauce, garlic, curry paste, sriracha or lime."
+      ],
+      "after": [
+        "Portion: 2 containers of sweet potato and mince, and the 2 rice boxes. Cool for about 20 minutes, then fridge. Get the rice in within an hour.",
+        "Freeze the spare 200 g of fresh mince in 200 g bag.",
+        "Lunch now: top a beef bowl with 100 g cottage cheese, ¼ avocado, chopped, and 3 jalapeño slices.",
+        "Avocado: use half across today's and Monday's bowls. Wrap the other half in the fridge for Wednesday and Thursday, and slice off any browned surface before eating."
+      ]
+    },
+    "tue": {
+      "title": "Batch 2, after the 5 pm walk",
+      "makes": "2 chicken pasta serves and 2 beef bowls",
+      "feeds": "Tue dinner, Wed lunch, Wed dinner, Thu lunch",
+      "minutes": 40,
+      "before": [
+        "Monday night: if you froze Tuesday's chicken and mince, move them to the fridge."
+      ],
+      "need": [
+        "Chicken breast 300 g",
+        "Beef mince 300 g (fresh)",
+        "Sweet potato 400 g",
+        "Frozen mixed veg 200 g",
+        "Dry pasta 160 g",
+        "Passata or pasta sauce 200 g",
+        "Olive oil 2 tsp",
+        "Taco seasoning 1½ tbsp",
+        "Salt and garlic powder",
+        "To top the bowls: cottage cheese 200 g",
+        "Avocado (half)",
+        "Jalapeños 6 slices"
+      ],
+      "steps": [
+        "Pasta water: bring a large pot of salted water to the boil. Oven to 200°C.",
+        "Sweet potato: toss 400 g in 2 cm cubes with 1 tsp olive oil, ¼ tsp salt and ¼ tsp garlic powder. Roast on a tray for 20 minutes, flipping halfway.",
+        "Mince: brown 300 g in a hot pan over medium-high heat for about 7 minutes, breaking it up. Stir in 1½ tbsp taco seasoning and 1 tbsp water and simmer about 90 seconds until nearly dry.",
+        "Chicken: toss 300 g cubed breast with ¼ tsp salt and ¼ tsp garlic powder. Fry in 1 tsp olive oil over medium-high heat for about 7 minutes until golden with no pink inside. Set aside.",
+        "Pasta: cook 160 g dry pasta for 1 minute less than the packet time, adding 200 g frozen mixed veg for the last 2 minutes. Drain.",
+        "Combine: return the pasta and veg to the pot with 200 g passata or pasta sauce and the chicken. Stir over low heat until hot."
+      ],
+      "after": [
+        "Portion: 2 pasta containers and 2 beef bowl containers. Cool for about 20 minutes, then fridge.",
+        "Beef bowls get 100 g cottage cheese, ¼ avocado and 3 jalapeño slices after reheating."
+      ]
+    },
+    "thu": {
+      "title": "Batch 3, after the 5 pm walk",
+      "makes": "3 chicken and rice boxes and 2 chicken pasta serves",
+      "feeds": "Thu dinner, Fri lunch, Fri dinner, Sat lunch, Sat dinner",
+      "minutes": 50,
+      "before": [
+        "Wednesday night: move the 900 g of frozen chicken from the freezer to the fridge."
+      ],
+      "need": [
+        "Chicken breast 900 g (600 g for the rice boxes, 300 g for the pasta)",
+        "Frozen mixed veg 530 g (330 g for the rice boxes, 200 g for the pasta)",
+        "Dry rice 240 g",
+        "Dry pasta 160 g",
+        "Passata or pasta sauce 200 g",
+        "Olive oil 1 tsp",
+        "Salt and garlic powder"
+      ],
+      "steps": [
+        "Oven to 200°C. Put 240 g dry rice in the rice cooker. Bring a large pot of salted water to the boil.",
+        "Rice box chicken: bake 600 g raw breast on a lined tray for 20 to 25 minutes.",
+        "Veg: airfry 330 g frozen veg at 200°C for about 10 minutes.",
+        "Pasta chicken: toss 300 g cubed breast with ¼ tsp salt and ¼ tsp garlic powder. Fry in 1 tsp olive oil over medium-high heat for about 7 minutes until golden with no pink inside. Set aside.",
+        "Pasta: cook 160 g dry pasta for 1 minute less than the packet time, adding 200 g frozen mixed veg for the last 2 minutes. Drain.",
+        "Combine: return the pasta and veg to the pot with 200 g passata or pasta sauce and the chicken. Stir over low heat until hot.",
+        "Rice boxes: for each of 3 boxes, 200 g cooked rice, 150 g cooked chicken and 110 g veg. Flavour with soy sauce, garlic, curry paste, sriracha or lime."
+      ],
+      "after": [
+        "Portion: 3 rice boxes and 2 pasta containers. Cool for about 20 minutes, then fridge. Get the rice in within an hour."
+      ]
+    }
+  }
+}

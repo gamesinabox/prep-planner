@@ -1,6 +1,6 @@
 /* Service worker. Bump VERSION on every deploy: that changes this file, which is what makes phones
    fetch the new app and show the "Updated, reload" notice. */
-const VERSION = 'prepapp-v1';
+const VERSION = 'prepapp-v2';
 const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'weeks/index.json'];
 
@@ -24,7 +24,10 @@ self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k.startsWith('prep')).map(k => caches.delete(k)))).then(() => self.clients.claim())
 ));
 
-self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
+self.addEventListener('message', e => {
+  if (e.data === 'skip') self.skipWaiting();
+  else if (e.data === 'version' && e.ports[0]) e.ports[0].postMessage(VERSION);   // shown in the page footer
+});
 
 // Cache first, then refresh in the background.
 self.addEventListener('fetch', e => {

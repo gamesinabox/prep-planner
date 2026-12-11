@@ -31,6 +31,8 @@ Tap any tab to override that for the day. The arrows in the header preview other
 
 No code change is needed.
 
+Weeks 1 to 10 are already in the repo. Weeks 5 to 10 were written from the buy-the-shortfall rule assuming nothing goes wrong, so treat them as a fallback: on Friday or Saturday, rewrite next week's file from what is really in the fridge, freezer and cupboard.
+
 ## Week file format
 
 Only `weekStart` and `title` are required. A missing section is hidden.

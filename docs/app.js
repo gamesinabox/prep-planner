@@ -117,17 +117,38 @@ async function wantWake(on) {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && COOK_TABS.includes(S.tab)) wantWake(true); });
 
 /* ---------- pieces ---------- */
+const isDone = li => (li.querySelector('input').checked ? 1 : 0);
+// Unticked first, ticked last, each group in its original order. Rows glide to their new place.
+function resort(ul, animate) {
+  if (!ul) return;
+  const items = [...ul.children];
+  const before = new Map(items.map(li => [li, li.getBoundingClientRect().top]));
+  const sorted = [...items].sort((a, b) => (isDone(a) - isDone(b)) || (a.dataset.i - b.dataset.i));
+  if (sorted.every((li, i) => li === items[i])) return;
+  sorted.forEach(li => ul.append(li));
+  if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sorted.forEach(li => {
+      const dy = before.get(li) - li.getBoundingClientRect().top;
+      if (dy) li.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+  }
+}
 function tickRow(w, id, ticks, text, qty, note) {
   const input = h('input', { type: 'checkbox', checked: !!ticks[id], 'data-id': id });
-  input.addEventListener('change', () => { setTick(w, id, input.checked); updateCounts(); });
-  return h('li', {}, h('label', { class: 'tick' },
+  const li = h('li', { 'data-i': id.split(':').pop() }, h('label', { class: 'tick' },
     input, h('span', { class: 'box' }, icon('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 3)),
     h('span', { class: 'txt' }, text, note ? h('small', {}, note) : null),
     qty ? h('span', { class: 'qty' }, qty) : null));
+  input.addEventListener('change', () => {
+    setTick(w, id, input.checked); updateCounts();
+    clearTimeout(li._t); li._t = setTimeout(() => resort(li.parentNode, true), 380); // let the tick show first
+  });
+  return li;
 }
 function tickSection(w, title, prefix, items, ticks, toRow) {
   if (!Array.isArray(items) || !items.length) return null;
   const list = h('ul', { class: 'group' }, items.map((it, i) => toRow(it, `${prefix}:${i}`)));
+  resort(list, false);
   const count = h('span', { class: 'count' });
   const head = h('h2', {}, h('span', {}, title), count);
   const sec = h('section', { 'data-count-for': '1' }, head, list);
@@ -159,6 +180,7 @@ function renderShop(w) {
   shop.forEach((it, i) => { const s = it.store || 'Shopping'; let g = stores.find(x => x.s === s); if (!g) stores.push(g = { s, items: [] }); g.items.push([it, i]); });
   stores.forEach(g => {
     const list = h('ul', { class: 'group' }, g.items.map(([it, i]) => tickRow(w, `shop:${i}`, t, it.item, it.qty, it.note)));
+    resort(list, false);
     const count = h('span', { class: 'count' });
     const sec = h('section', { 'data-count-for': '1' }, h('h2', {}, h('span', {}, g.s), count), list);
     sec._count = count; sec._list = list;
@@ -181,7 +203,7 @@ function renderCook(w, day) {
     return [h('div', { class: 'card' }, h('p', {}, `No ${DAYFULL[day]} cook notes for this week.`)), resetButton(w)];
   }
   const hasHead = c.title || c.makes || c.feeds || c.minutes;
-  if (hasHead) out.push(h('div', { class: 'card' }, c.title ? h('p', { style: 'font-size:22px;font-weight:700;margin-bottom:6px' }, c.title) : null,
+  if (hasHead) out.push(h('div', { class: 'card' }, c.title ? h('p', { class: 'title' }, c.title) : null,
     c.makes ? h('p', {}, h('b', {}, 'Makes: '), c.makes) : null,
     c.feeds ? h('p', {}, h('b', {}, 'Feeds: '), c.feeds) : null,
     c.minutes ? h('p', { class: 'meta', style: 'margin-top:4px' }, `About ${c.minutes} minutes`) : null));
@@ -202,13 +224,36 @@ function cookLine(w, d) {
   return h('span', {}, h('i', {}, 'Cook'), h('b', {}, c.title || 'Cook day'));
 }
 
+// The next cook day from today on, looking into following weeks too.
+function nextCook() {
+  for (let wi = S.real; wi < S.weeks.length; wi++) {
+    const w = S.weeks[wi];
+    for (let di = 0; di < 7; di++) {
+      const date = addDays(w.weekStart, di), day = DAYS[di], c = w.cook && w.cook[day];
+      if (date >= S.today && c && Object.keys(c).length) return { wi, day, date, c };
+    }
+  }
+  return null;
+}
+function nextCookCard() {
+  if (!isRealWeek()) return null;
+  const n = nextCook(); if (!n) return null;
+  const d = diffDays(n.date, S.today);
+  const when = d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : `In ${d} days`;
+  const what = (n.day === 'sun' ? 'Shop, then ' : '') + (n.c.title || 'cook');
+  return h('button', { class: 'next', type: 'button', onclick: () => { S.cur = n.wi; go(n.day === 'sun' ? 'shop' : n.day); } },
+    h('span', { class: 'next-l' }, h('small', {}, 'Next cook'), h('b', {}, `${DAYFULL[n.day]}: ${what}`)),
+    h('span', { class: 'next-r' }, when, icon(ICON.next, 2)));
+}
+
 function renderWeek(w) {
   const out = [];
+  const nc = nextCookCard(); if (nc) out.push(nc);
   const mealsOf = d => (w.meals && w.meals[d]) || {};
   if (isRealWeek() || containsToday(w)) {
     const m = mealsOf(dayKey(S.today));
     out.push(h('h2', {}, h('span', {}, `Today, ${DAYFULL[dayKey(S.today)]}`)),
-      h('ul', { class: 'group' },
+      h('ul', { class: 'group plain' },
         h('li', { class: 'dayrow wide' }, h('span', { class: 'd' }, 'Lunch'), h('span', { class: 'm' }, h('span', { class: m.lunch ? '' : 'free' }, m.lunch || 'Free'))),
         h('li', { class: 'dayrow wide' }, h('span', { class: 'd' }, 'Dinner'), h('span', { class: 'm' }, h('span', { class: m.dinner ? '' : 'free' }, m.dinner || 'Free')))));
   }
@@ -222,12 +267,12 @@ function renderWeek(w) {
         h('span', {}, h('i', {}, 'Dinner'), m.dinner ? m.dinner : h('span', { class: 'free' }, 'Free')),
         cookLine(w, d)));
   });
-  out.push(h('h2', {}, h('span', {}, 'The week')), h('ul', { class: 'group' }, rows));
-  if (Array.isArray(w.daily) && w.daily.length) out.push(h('h2', {}, h('span', {}, 'Every day')), h('ul', { class: 'group' }, w.daily.map(x => h('li', { class: 'row' }, x))));
-  if (Array.isArray(w.reheat) && w.reheat.length) out.push(h('h2', {}, h('span', {}, 'Reheating')), h('ul', { class: 'group' }, w.reheat.map(x => h('li', { class: 'row' }, x))));
+  out.push(h('h2', {}, h('span', {}, 'The week')), h('ul', { class: 'group plain' }, rows));
+  if (Array.isArray(w.daily) && w.daily.length) out.push(h('h2', {}, h('span', {}, 'Every day')), h('ul', { class: 'group plain' }, w.daily.map(x => h('li', { class: 'row' }, x))));
+  if (Array.isArray(w.reheat) && w.reheat.length) out.push(h('h2', {}, h('span', {}, 'Reheating')), h('ul', { class: 'group plain' }, w.reheat.map(x => h('li', { class: 'row' }, x))));
   if (Array.isArray(w.reminders) && w.reminders.length) {
     const sorted = [...w.reminders].sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day));
-    out.push(h('h2', {}, h('span', {}, 'Reminders')), h('ul', { class: 'group' }, sorted.map(r => h('li', { class: 'rem' }, h('span', { class: 'd' }, DAY3[r.day] || r.day), h('span', {}, r.text)))));
+    out.push(h('h2', {}, h('span', {}, 'Reminders')), h('ul', { class: 'group plain' }, sorted.map(r => h('li', { class: 'rem' }, h('span', { class: 'd' }, DAY3[r.day] || r.day), h('span', {}, r.text)))));
   }
   out.push(resetButton(w));
   return out;
@@ -306,12 +351,24 @@ async function start() {
 }
 
 /* ---------- service worker and update notice ---------- */
+function showVersion() {
+  const foot = $('#foot'), c = 'serviceWorker' in navigator && navigator.serviceWorker.controller;
+  if (!foot) return;
+  if (!c) { foot.textContent = 'Not saved for offline yet. Open once online.'; return; }
+  const ch = new MessageChannel();
+  ch.port1.onmessage = e => { foot.textContent = `${String(e.data).replace('prepapp-v', 'Version ')} · works offline`; };
+  c.postMessage('version', [ch.port2]);
+}
+
 function registerSW() {
   if (!('serviceWorker' in navigator) || window.top !== window.self) return;
   const note = $('#update');
   const show = () => { note.hidden = false; };
-  let reloading = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloading) return; reloading = true; location.reload(); });
+  let reloading = false, had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had) { had = true; showVersion(); return; }   // first install: just note we are now saved offline
+    if (reloading) return; reloading = true; location.reload();
+  });
   $('#update-btn').addEventListener('click', () => {
     if (swReg && swReg.waiting) swReg.waiting.postMessage('skip'); else location.reload();
   });
@@ -327,6 +384,6 @@ function registerSW() {
   }).catch(() => {});
 }
 
-start();
+start().then(showVersion);
 registerSW();
 })();
