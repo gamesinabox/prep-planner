@@ -1,6 +1,6 @@
 /* Service worker. Bump VERSION on every deploy: that changes this file, which is what makes phones
    fetch the new app and show the "Updated, reload" notice. */
-const VERSION = 'prepapp-v2';
+const VERSION = 'prepapp-v3';
 const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'weeks/index.json'];
 

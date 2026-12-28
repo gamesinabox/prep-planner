@@ -14,10 +14,11 @@ Same look as the Aldi Prep Planner.
 
 | Today is | Opens on |
 | --- | --- |
-| Sunday | Shop |
-| Tuesday | Tue cook |
-| Thursday | Thu cook |
-| Mon, Wed, Fri, Sat | Week |
+| The week's shop day (Sunday unless the file sets `shopDay`) | Shop |
+| A day with cook notes in this week's file | That day's cook |
+| Any other day | Week |
+
+The cook tabs come from the week file, so weeks 1 and 2 show Sun, Tue and Thu, week 3 shows Tue and Fri, and weeks 4 onwards show Sun and Wed.
 
 Tap any tab to override that for the day. The arrows in the header preview other weeks. Dates use the Australia/Sydney time zone. Add `?date=2026-12-15` to the address to test another day.
 
@@ -31,7 +32,7 @@ Tap any tab to override that for the day. The arrows in the header preview other
 
 No code change is needed.
 
-Weeks 1 to 10 are already in the repo. Weeks 5 to 10 were written from the buy-the-shortfall rule assuming nothing goes wrong, so treat them as a fallback: on Friday or Saturday, rewrite next week's file from what is really in the fridge, freezer and cupboard.
+Weeks 1 to 10 are already in the repo. Weeks 3 to 10 are the two-cook plan (100 kg to 90 kg, about 2,150 cal a day), written by `tools/make-weeks.py`. They assume nothing goes wrong with stock, so check the cupboard before each shop. Prices are Aldi prices from December 2026.
 
 ## Week file format
 
@@ -44,22 +45,25 @@ Only `weekStart` and `title` are required. A missing section is hidden.
   "notes": "Nothing in stock: first full shop.",
   "meals": { "sun": { "lunch": "Beef bowl", "dinner": "Out" } },
   "daily": ["Breakfast: 1 slice of bread, 3 eggs"],
+  "treats": ["Zooper Dooper: about 43 cal"],
   "reheat": ["Chicken and rice: 2 minutes, stir, 1 more minute"],
   "shop": [{ "store": "Aldi", "item": "Extra lean mince", "qty": "2 x 500 g", "note": "Freeze 400 g after Sunday" }],
   "pantry": ["Olive oil"],
   "reminders": [{ "day": "mon", "text": "Move Tuesday's chicken and mince to the fridge" }],
   "cook": {
     "sun": { "title": "Batch 1", "makes": "", "feeds": "", "minutes": 45, "before": [], "need": [], "steps": [], "after": [] },
-    "tue": {},
-    "thu": {}
+    "wed": {}
   }
 }
 ```
 
+- `shopDay` (optional, `sun` to `sat`) moves the shop. Week 3 shops on Tuesday.
+- `rev` (optional) starts a fresh set of ticks. Bump it if you rewrite a week whose lists were already ticked.
+- `cook` keys are any of `sun` to `sat`. Each one with content gets its own tab.
 - `meals` keys are `sun` to `sat`. A day with no entry shows as Free.
 - `shop`, `pantry`, `before`, `need`, `steps` and `after` are tick lists. `store` groups the shop list in the order stores first appear.
 - A reminder due today or tomorrow is pinned to the top of every tab.
-- Ticks are saved on the phone under `ticks:<weekStart>`, one key per week. "Reset this week" clears only that week.
+- Ticks are saved on the phone under `ticks:<weekStart>` (plus `:<rev>` if set), one key per week. "Reset this week" clears only that week.
 
 ## Files
 
@@ -67,6 +71,7 @@ Only `weekStart` and `title` are required. A missing section is hidden.
 docs/index.html  app.js  styles.css  sw.js  manifest.webmanifest
 docs/icons/      docs/weeks/index.json  docs/weeks/<sunday>.json
 tools/make-icons.js   redraws the icons (node tools/make-icons.js)
+tools/make-weeks.py   rewrites weeks 3 to 10 (python3 tools/make-weeks.py)
 ```
 
 ## Hosting

@@ -1,246 +1,249 @@
 {
   "weekStart": "2027-01-17",
   "title": "Week 6",
-  "notes": "From last week: Mince 0 g left, buy 1000 g. Rice 0 g left, buy 1 kg. Pasta 400 g left, buy none. Passata 100 g left, buy 700 g. Eat every meal within 2 days of cooking.",
+  "notes": "About $104 at Aldi, not counting treats. Eat rice bowls within 2 days of cooking and chicken dinners within 3. The third rice bowl from each cook is frozen.",
   "meals": {
     "sun": {
-      "lunch": "Beef bowl, fresh",
+      "lunch": "Beef rice bowl, fresh",
       "dinner": "At your girlfriend's"
     },
     "mon": {
-      "lunch": "Chicken and rice",
-      "dinner": "Beef bowl"
+      "lunch": "Beef rice bowl",
+      "dinner": "Garlic paprika chicken, crispy potatoes, salad"
     },
     "tue": {
-      "lunch": "Chicken and rice",
-      "dinner": "Chicken pasta"
+      "lunch": "Beef rice bowl",
+      "dinner": "Garlic paprika chicken, crispy potatoes, salad"
     },
     "wed": {
-      "lunch": "Beef bowl",
-      "dinner": "Chicken pasta"
+      "lunch": "Beef rice bowl (thawed)",
+      "dinner": "Garlic paprika chicken, crispy potatoes, salad"
     },
     "thu": {
-      "lunch": "Beef bowl",
-      "dinner": "Chicken and rice"
+      "lunch": "Beef rice bowl",
+      "dinner": "BBQ pulled chicken, jacket potato, slaw"
     },
     "fri": {
-      "lunch": "Chicken pasta",
-      "dinner": "Chicken and rice"
+      "lunch": "Beef rice bowl",
+      "dinner": "BBQ pulled chicken, jacket potato, slaw"
     },
     "sat": {
-      "lunch": "Chicken pasta",
-      "dinner": "Chicken and rice"
+      "lunch": "Beef rice bowl (thawed)",
+      "dinner": "BBQ pulled chicken, jacket potato, slaw"
     }
   },
   "daily": [
-    "Breakfast: 1 slice of bread, 3 eggs",
-    "Banana, apple, 1 Chobani Fit pot and the shake. About 1,875 cal and 163 g protein a day."
+    "Breakfast: 3 eggs, 2 slices of wholemeal toast, 1 apple",
+    "Snacks: 200 g yoghurt, 1 banana, 1 mandarin",
+    "About 2,150 cal and 155 g protein a day, before treats."
+  ],
+  "treats": [
+    "Keep treats to about 150 cal a day.",
+    "Zooper Dooper: about 43 cal. No Sugar ones: about 14 cal.",
+    "Pepsi Max: basically zero. One or two cans' worth a day, not late at night.",
+    "Banana ice cream: freeze your daily banana, then blend it with some of your yoghurt. Nothing extra.",
+    "Two squares of dark chocolate: about 100 cal."
   ],
   "reheat": [
-    "Reheat covered with a splash of water until steaming hot.",
-    "Add 100 g cottage cheese, ¼ avocado and 3 jalapeño slices to beef bowls after reheating.",
-    "Skipped a meal? Freeze its container the same day, without the cottage cheese or avocado, and thaw it overnight in the fridge."
+    "Beef and rice: splash of water, cover, microwave 2 to 3 minutes until steaming. Reheat once only.",
+    "Then top the bowl with ¼ avocado, cucumber, carrot and 1 tbsp creamy sauce.",
+    "Chicken: cover and microwave on medium until steaming, so it stays juicy.",
+    "Potatoes: air fry at 180°C for 6 to 8 minutes to crisp them again.",
+    "Add salad or slaw and 1 tbsp creamy sauce to the chicken dinners."
   ],
   "shop": [
     {
       "store": "Aldi",
       "item": "Extra lean beef mince",
       "qty": "2 x 500 g",
-      "note": "Use the frozen mince first (0 g in the freezer). 600 g used. Freeze the spare 400 g in 300 g and 100 g bags after Sunday."
+      "note": "About $17.98. Freeze one pack for Wednesday"
     },
     {
       "store": "Aldi",
-      "item": "Cottage cheese",
-      "qty": "1 x 500 g tub",
-      "note": "400 g used"
+      "item": "Chicken breast fillets, value pack",
+      "qty": "about 1.4 kg",
+      "note": "About $15.17. Freeze half for Wednesday"
     },
     {
       "store": "Aldi",
-      "item": "Sweet potato",
-      "qty": "800 g"
+      "item": "Yoguri plain strained yoghurt",
+      "qty": "2 x 900 g",
+      "note": "About $12.98. The high-protein one. Snacks and creamy sauce"
     },
     {
       "store": "Aldi",
-      "item": "Avocado",
-      "qty": "1"
-    },
-    {
-      "store": "Aldi",
-      "item": "Passata",
-      "qty": "1 jar (700 g)",
-      "note": "400 g used. 100 g left from last week: use it first"
-    },
-    {
-      "store": "Aldi",
-      "item": "Free range eggs",
+      "item": "Barn laid eggs, 700 g",
       "qty": "2 dozen",
-      "note": "21 used"
+      "note": "About $10.38. 21 used. 6 left from last week: use them first"
+    },
+    {
+      "store": "Aldi",
+      "item": "Wholemeal bread, 750 g",
+      "qty": "1 loaf",
+      "note": "About $3.69"
+    },
+    {
+      "store": "Aldi",
+      "item": "Sushi rice",
+      "qty": "1 kg bag",
+      "note": "About $3.49. 630 g used. 380 g left from last week: use it first"
+    },
+    {
+      "store": "Aldi",
+      "item": "Teriyaki stir fry sauce, 275 g",
+      "qty": "1 jar",
+      "note": "About $3.99. Use the opened half jar first. None there? Per 500 g of mince: 3 tbsp soy sauce, 1½ tbsp honey, 1 tsp garlic powder"
+    },
+    {
+      "store": "Aldi",
+      "item": "Brushed potatoes",
+      "qty": "2 kg bag",
+      "note": "About $5.99"
+    },
+    {
+      "store": "Aldi",
+      "item": "Avocados",
+      "qty": "2",
+      "note": "About $5.98"
+    },
+    {
+      "store": "Aldi",
+      "item": "Cucumbers",
+      "qty": "2",
+      "note": "About $1.98"
+    },
+    {
+      "store": "Aldi",
+      "item": "Carrots",
+      "qty": "1 kg bag",
+      "note": "About $0.99"
+    },
+    {
+      "store": "Aldi",
+      "item": "Cabbage",
+      "qty": "half",
+      "note": "About $3.49. For Wednesday's slaw"
+    },
+    {
+      "store": "Aldi",
+      "item": "Iceberg blend salad mix, 300 g",
+      "qty": "1 bag",
+      "note": "About $2.49"
     },
     {
       "store": "Aldi",
       "item": "Bananas",
-      "qty": "7"
+      "qty": "7",
+      "note": "About $4.19"
+    },
+    {
+      "store": "Aldi",
+      "item": "Mandarins",
+      "qty": "1 kg",
+      "note": "About $3.99"
     },
     {
       "store": "Aldi",
       "item": "Apples",
-      "qty": "7"
+      "qty": "1 kg",
+      "note": "About $6.99. Kiwis next week"
     },
     {
-      "store": "Coles or Woolworths",
-      "item": "Chicken breast",
-      "qty": "1.6 kg"
+      "store": "Treats (optional)",
+      "item": "Zooper Doopers",
+      "qty": "24 pack",
+      "note": "About $5.49. One a day lasts about 3 weeks"
     },
     {
-      "store": "Coles or Woolworths",
-      "item": "Frozen mixed veg",
-      "qty": "1 kg bag",
-      "note": "950 g used"
-    },
-    {
-      "store": "Coles or Woolworths",
-      "item": "White rice",
-      "qty": "1 kg bag",
-      "note": "400 g used. 0 g left from last week: use it first"
-    },
-    {
-      "store": "Coles or Woolworths",
-      "item": "Chobani Fit pots",
-      "qty": "7"
-    },
-    {
-      "store": "Coles or Woolworths",
-      "item": "Bread",
-      "qty": "1 loaf"
-    },
-    {
-      "store": "Coles or Woolworths",
-      "item": "Protein powder",
-      "qty": "7 scoops"
+      "store": "Treats (optional)",
+      "item": "Pepsi Max",
+      "qty": "2 L bottle",
+      "note": "About $3.79"
     }
   ],
   "pantry": [
-    "Olive oil (4 tsp)",
-    "Taco seasoning, 2 sachets",
-    "Sliced jalapeños, 1 jar",
-    "Salt and garlic powder",
-    "Rice box flavours: soy sauce, garlic, curry paste, sriracha, 1 to 2 limes"
+    "Cooking oil",
+    "Salt",
+    "Garlic powder",
+    "Sweet paprika (not hot)",
+    "Milk for coffee"
   ],
   "reminders": [
     {
-      "day": "mon",
-      "text": "If you froze Tuesday's chicken and mince, move them to the fridge tonight."
+      "day": "tue",
+      "text": "Move the frozen chicken (690 g), mince (500 g) and Wednesday's beef bowl to the fridge in the evening."
     },
     {
-      "day": "wed",
-      "text": "Move Thursday's 900 g of frozen chicken from the freezer to the fridge."
-    },
-    {
-      "day": "sat",
-      "text": "Move the frozen mince (300 g bag) to the fridge for Sunday's cook."
+      "day": "fri",
+      "text": "Move Saturday's frozen beef bowl to the fridge in the evening."
     }
   ],
   "cook": {
     "sun": {
       "title": "Batch 1",
-      "makes": "2 beef bowls and 2 chicken and rice boxes",
-      "feeds": "Sun lunch, Mon lunch, Mon dinner, Tue lunch",
-      "minutes": 45,
+      "makes": "4 beef rice bowls and 3 garlic paprika chicken dinners",
+      "feeds": "Sun to Wed lunch, Mon to Wed dinner",
+      "minutes": 75,
       "before": [
-        "Freeze Thursday's chicken: 900 g in three 300 g bags.",
-        "Tuesday's 300 g chicken and 300 g mince stay in the fridge if the use-by date is Wednesday or later. If not, freeze them and thaw on Monday night."
+        "Freeze one 500 g pack of mince for Wednesday.",
+        "Freeze half the chicken (about 690 g) for Wednesday, laid flat in a bag so it thaws faster."
       ],
       "need": [
-        "Chicken breast 400 g",
-        "Beef mince 300 g (fresh)",
-        "Sweet potato 400 g",
-        "Frozen mixed veg 220 g",
-        "Dry rice 160 g",
-        "Olive oil 1 tsp",
-        "Taco seasoning 1½ tbsp",
-        "Salt and garlic powder",
-        "To top the bowls: cottage cheese 200 g",
-        "Avocado (half)",
-        "Jalapeños 6 slices"
+        "Chicken breast 690 g",
+        "Beef mince 500 g",
+        "Potatoes 1 kg",
+        "Dry sushi rice 360 g",
+        "Teriyaki sauce, half the jar",
+        "Yoghurt 200 g",
+        "Light mayo 5 tbsp",
+        "Oil 2 tbsp",
+        "Sweet paprika 2 tsp",
+        "Garlic powder 1 tsp, plus a pinch",
+        "Salt",
+        "To top today's bowl: ¼ avocado, cucumber, carrot"
       ],
       "steps": [
-        "Oven to 200°C. Put 160 g dry rice in the rice cooker.",
-        "Sweet potato: toss 400 g in 2 cm cubes with 1 tsp olive oil, ¼ tsp salt and ¼ tsp garlic powder. Roast on a tray for about 20 minutes, flipping halfway.",
-        "Chicken: put 400 g raw breast on a lined tray (cut thick breasts in half). Bake alongside the sweet potato for 20 to 25 minutes.",
-        "Veg: airfry 220 g frozen veg at 200°C for about 10 minutes.",
-        "Mince: brown 300 g in a hot pan over medium-high heat for about 7 minutes, breaking it up. Stir in 1½ tbsp taco seasoning and 1 tbsp water and simmer about 90 seconds until nearly dry.",
-        "Rice boxes: for each of 2 boxes, 200 g cooked rice, 150 g cooked chicken and 110 g veg. Flavour with soy sauce, garlic, curry paste, sriracha or lime."
+        "Potatoes: oven to 200°C fan. Cut 1 kg into 2.5 cm chunks, toss in 2 tbsp oil and salt, and roast 35 to 40 minutes until golden.",
+        "Rice: rinse 360 g sushi rice until the water runs mostly clear. Cook in the rice cooker, then rest 10 minutes.",
+        "Chicken: slice 690 g into even, thinner fillets. Coat with 2 tsp paprika, 1 tsp garlic powder and salt. Bake in a dish covered with foil for 20 to 25 minutes, to 75°C in the thickest part.",
+        "Mince: cook 500 g over medium heat for 8 minutes, breaking it up. Drain, add half the teriyaki jar and simmer 2 to 3 minutes.",
+        "Creamy sauce: stir 200 g yoghurt with 5 tbsp light mayo and a pinch of garlic powder and salt. This covers the whole week."
       ],
       "after": [
-        "Portion: 2 containers of sweet potato and mince, and the 2 rice boxes. Cool for about 20 minutes, then fridge. Get the rice in within an hour.",
-        "Freeze the spare 400 g of fresh mince in 300 g and 100 g bags.",
-        "Lunch now: top a beef bowl with 100 g cottage cheese, ¼ avocado, chopped, and 3 jalapeño slices.",
-        "Avocado: use half across today's and Monday's bowls. Wrap the other half in the fridge for Wednesday and Thursday, and slice off any browned surface before eating."
+        "Portion 4 beef and rice bowls: eat one now, 2 in the fridge (Mon, Tue), 1 in the freezer (Wed).",
+        "Portion 3 chicken and potato dinners into the fridge (Mon, Tue, Wed).",
+        "Use shallow containers, and get the rice into the fridge or freezer within an hour."
       ]
     },
-    "tue": {
-      "title": "Batch 2, after the 5 pm walk",
-      "makes": "2 chicken pasta serves and 2 beef bowls",
-      "feeds": "Tue dinner, Wed lunch, Wed dinner, Thu lunch",
-      "minutes": 40,
-      "before": [
-        "Monday night: if you froze Tuesday's chicken and mince, move them to the fridge."
-      ],
-      "need": [
-        "Chicken breast 300 g",
-        "Beef mince 300 g (fresh)",
-        "Sweet potato 400 g",
-        "Frozen mixed veg 200 g",
-        "Dry pasta 160 g",
-        "Passata or pasta sauce 200 g",
-        "Olive oil 2 tsp",
-        "Taco seasoning 1½ tbsp",
-        "Salt and garlic powder",
-        "To top the bowls: cottage cheese 200 g",
-        "Avocado (half)",
-        "Jalapeños 6 slices"
-      ],
-      "steps": [
-        "Pasta water: bring a large pot of salted water to the boil. Oven to 200°C.",
-        "Sweet potato: toss 400 g in 2 cm cubes with 1 tsp olive oil, ¼ tsp salt and ¼ tsp garlic powder. Roast on a tray for 20 minutes, flipping halfway.",
-        "Mince: brown 300 g in a hot pan over medium-high heat for about 7 minutes, breaking it up. Stir in 1½ tbsp taco seasoning and 1 tbsp water and simmer about 90 seconds until nearly dry.",
-        "Chicken: toss 300 g cubed breast with ¼ tsp salt and ¼ tsp garlic powder. Fry in 1 tsp olive oil over medium-high heat for about 7 minutes until golden with no pink inside. Set aside.",
-        "Pasta: cook 160 g dry pasta for 1 minute less than the packet time, adding 200 g frozen mixed veg for the last 2 minutes. Drain.",
-        "Combine: return the pasta and veg to the pot with 200 g passata or pasta sauce and the chicken. Stir over low heat until hot."
-      ],
-      "after": [
-        "Portion: 2 pasta containers and 2 beef bowl containers. Cool for about 20 minutes, then fridge.",
-        "Beef bowls get 100 g cottage cheese, ¼ avocado and 3 jalapeño slices after reheating."
-      ]
-    },
-    "thu": {
-      "title": "Batch 3, after the 5 pm walk",
-      "makes": "3 chicken and rice boxes and 2 chicken pasta serves",
-      "feeds": "Thu dinner, Fri lunch, Fri dinner, Sat lunch, Sat dinner",
+    "wed": {
+      "title": "Batch 2",
+      "makes": "3 beef rice bowls and 3 BBQ chicken dinners",
+      "feeds": "Thu to Sat lunch, Thu to Sat dinner",
       "minutes": 50,
       "before": [
-        "Wednesday night: move the 900 g of frozen chicken from the freezer to the fridge."
+        "Tuesday night: move the frozen chicken and mince to the fridge. Cook both today."
       ],
       "need": [
-        "Chicken breast 900 g (600 g for the rice boxes, 300 g for the pasta)",
-        "Frozen mixed veg 530 g (330 g for the rice boxes, 200 g for the pasta)",
-        "Dry rice 240 g",
-        "Dry pasta 160 g",
-        "Passata or pasta sauce 200 g",
-        "Olive oil 1 tsp",
-        "Salt and garlic powder"
+        "Chicken breast 690 g (thawed)",
+        "Beef mince 500 g (thawed)",
+        "Potatoes 1 kg",
+        "Dry sushi rice 270 g",
+        "Teriyaki sauce, the other half",
+        "BBQ sauce 5 tbsp",
+        "Cabbage, half",
+        "Carrots 3"
       ],
       "steps": [
-        "Oven to 200°C. Put 240 g dry rice in the rice cooker. Bring a large pot of salted water to the boil.",
-        "Rice box chicken: bake 600 g raw breast on a lined tray for 20 to 25 minutes.",
-        "Veg: airfry 330 g frozen veg at 200°C for about 10 minutes.",
-        "Pasta chicken: toss 300 g cubed breast with ¼ tsp salt and ¼ tsp garlic powder. Fry in 1 tsp olive oil over medium-high heat for about 7 minutes until golden with no pink inside. Set aside.",
-        "Pasta: cook 160 g dry pasta for 1 minute less than the packet time, adding 200 g frozen mixed veg for the last 2 minutes. Drain.",
-        "Combine: return the pasta and veg to the pot with 200 g passata or pasta sauce and the chicken. Stir over low heat until hot.",
-        "Rice boxes: for each of 3 boxes, 200 g cooked rice, 150 g cooked chicken and 110 g veg. Flavour with soy sauce, garlic, curry paste, sriracha or lime."
+        "Rice: rinse 270 g sushi rice until the water runs mostly clear. Cook in the rice cooker, then rest 10 minutes.",
+        "Chicken: cover 690 g with cold water, bring to a gentle simmer and cook 12 to 15 minutes, to 75°C in the thickest part. Shred and stir through 5 tbsp BBQ sauce.",
+        "Potatoes: prick 1 kg, microwave 8 to 10 minutes until nearly soft, then air fry at 190°C for 10 to 12 minutes.",
+        "Mince: cook 500 g over medium heat for 8 minutes, breaking it up. Drain, add the rest of the teriyaki and simmer 2 to 3 minutes.",
+        "Slaw: shred the cabbage and grate 3 carrots. Keep it undressed and add creamy sauce when you eat."
       ],
       "after": [
-        "Portion: 3 rice boxes and 2 pasta containers. Cool for about 20 minutes, then fridge. Get the rice in within an hour."
+        "Portion 3 beef and rice bowls: 2 in the fridge (Thu, Fri), 1 in the freezer (Sat).",
+        "Portion 3 BBQ chicken and potato dinners into the fridge (Thu, Fri, Sat). Keep the slaw separate.",
+        "Use shallow containers, and get the rice into the fridge or freezer within an hour."
       ]
     }
   }

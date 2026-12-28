@@ -7,14 +7,12 @@ const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const DAY3 = { sun: 'Sun', mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat' };
 const DAYFULL = { sun: 'Sunday', mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday' };
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const TABS = [
-  { id: 'week', label: 'Week' },
-  { id: 'shop', label: 'Shop' },
-  { id: 'sun', label: 'Sun' },
-  { id: 'tue', label: 'Tue' },
-  { id: 'thu', label: 'Thu' },
-];
-const COOK_TABS = ['sun', 'tue', 'thu'];
+// Cook tabs come from the week file: one per day that has cook notes.
+const hasCook = (w, d) => !!(w && w.cook && w.cook[d] && Object.keys(w.cook[d]).length);
+const tabsFor = w => [{ id: 'week', label: 'Week' }, { id: 'shop', label: 'Shop' },
+  ...DAYS.filter(d => hasCook(w, d)).map(d => ({ id: d, label: DAY3[d] }))];
+const isCookTab = id => DAYS.includes(id);
+const shopDay = w => (w && DAYS.includes(w.shopDay) ? w.shopDay : 'sun');
 const ICON = {
   week: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17h2M11 17h2"/>',
   shop: '<path d="M3 4h2.3l2.2 10.5h10.2l2.1-7H6.4"/><circle cx="9.2" cy="19.3" r="1.4"/><circle cx="16.6" cy="19.3" r="1.4"/>',
@@ -61,7 +59,7 @@ const S = { weeks: [], cur: 0, real: 0, covered: true, today: sydneyToday(), tab
 let swReg = null;
 
 /* ---------- saved ticks: one localStorage key per week ---------- */
-const tkey = w => 'ticks:' + w.weekStart;
+const tkey = w => 'ticks:' + w.weekStart + (w.rev ? ':' + w.rev : '');   // bump rev when a week's lists are rewritten
 function loadTicks(w) { try { return JSON.parse(localStorage.getItem(tkey(w)) || '{}') || {}; } catch (e) { return {}; } }
 function setTick(w, id, on) {
   const t = loadTicks(w);
@@ -100,10 +98,12 @@ const containsToday = w => S.today >= w.weekStart && S.today <= addDays(w.weekSt
 function launchTab() {
   try {
     const o = JSON.parse(sessionStorage.getItem('prep-tab') || 'null');
-    if (o && o.date === S.today && TABS.some(t => t.id === o.tab)) return o.tab;   // tapped a tab this session
+    if (o && o.date === S.today && tabsFor(S.weeks[S.real]).some(t => t.id === o.tab)) return o.tab;   // tapped a tab this session
   } catch (e) {}
   const d = dayKey(S.today);
-  return d === 'sun' ? 'shop' : d === 'tue' ? 'tue' : d === 'thu' ? 'thu' : 'week';
+  if (!S.covered) return d === 'sun' ? 'shop' : 'week';
+  const w = S.weeks[S.real];
+  return d === shopDay(w) ? 'shop' : hasCook(w, d) ? d : 'week';
 }
 
 /* ---------- screen wake lock on cook tabs ---------- */
@@ -114,7 +114,7 @@ async function wantWake(on) {
     else if (wake) { await wake.release(); wake = null; }
   } catch (e) { wake = null; }
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && COOK_TABS.includes(S.tab)) wantWake(true); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && isCookTab(S.tab)) wantWake(true); });
 
 /* ---------- pieces ---------- */
 const isDone = li => (li.querySelector('input').checked ? 1 : 0);
@@ -189,8 +189,9 @@ function renderShop(w) {
   const pantry = plainTicks(w, 'Pantry check', 'pantry', w.pantry, t);
   if (pantry) out.push(pantry);
   if (!out.length) out.push(h('div', { class: 'card' }, h('p', {}, 'No shopping list for this week yet.')));
-  if (w.cook && w.cook.sun && Object.keys(w.cook.sun).length) {
-    out.push(h('div', { class: 'space' }), h('button', { class: 'btn', type: 'button', onclick: () => go('sun') }, 'On to the Sun cook'));
+  const sd = shopDay(w);
+  if (hasCook(w, sd)) {
+    out.push(h('div', { class: 'space' }), h('button', { class: 'btn', type: 'button', onclick: () => go(sd) }, `On to the ${DAY3[sd]} cook`));
   }
   out.push(resetButton(w));
   return out;
@@ -240,8 +241,8 @@ function nextCookCard() {
   const n = nextCook(); if (!n) return null;
   const d = diffDays(n.date, S.today);
   const when = d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : `In ${d} days`;
-  const what = (n.day === 'sun' ? 'Shop, then ' : '') + (n.c.title || 'cook');
-  return h('button', { class: 'next', type: 'button', onclick: () => { S.cur = n.wi; go(n.day === 'sun' ? 'shop' : n.day); } },
+  const what = (n.day === shopDay(S.weeks[n.wi]) ? 'Shop, then ' : '') + (n.c.title || 'cook');
+  return h('button', { class: 'next', type: 'button', onclick: () => { S.cur = n.wi; go(n.day === shopDay(S.weeks[n.wi]) ? 'shop' : n.day); } },
     h('span', { class: 'next-l' }, h('small', {}, 'Next cook'), h('b', {}, `${DAYFULL[n.day]}: ${what}`)),
     h('span', { class: 'next-r' }, when, icon(ICON.next, 2)));
 }
@@ -269,6 +270,7 @@ function renderWeek(w) {
   });
   out.push(h('h2', {}, h('span', {}, 'The week')), h('ul', { class: 'group plain' }, rows));
   if (Array.isArray(w.daily) && w.daily.length) out.push(h('h2', {}, h('span', {}, 'Every day')), h('ul', { class: 'group plain' }, w.daily.map(x => h('li', { class: 'row' }, x))));
+  if (Array.isArray(w.treats) && w.treats.length) out.push(h('h2', {}, h('span', {}, 'Sweet treats')), h('ul', { class: 'group plain' }, w.treats.map(x => h('li', { class: 'row' }, x))));
   if (Array.isArray(w.reheat) && w.reheat.length) out.push(h('h2', {}, h('span', {}, 'Reheating')), h('ul', { class: 'group plain' }, w.reheat.map(x => h('li', { class: 'row' }, x))));
   if (Array.isArray(w.reminders) && w.reminders.length) {
     const sorted = [...w.reminders].sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day));
@@ -314,7 +316,7 @@ function renderBanners() {
 }
 function renderTabs() {
   const nav = $('#tabs');
-  nav.replaceChildren(...TABS.map(t => h('button', { type: 'button', 'aria-current': t.id === S.tab ? 'page' : null, onclick: () => go(t.id) },
+  nav.replaceChildren(...tabsFor(viewing()).map(t => h('button', { type: 'button', 'aria-current': t.id === S.tab ? 'page' : null, onclick: () => go(t.id) },
     icon(t.id === 'week' ? ICON.week : t.id === 'shop' ? ICON.shop : ICON.cook), h('span', {}, t.label))));
 }
 function go(tab) {
@@ -324,13 +326,14 @@ function go(tab) {
 }
 function render() {
   const w = viewing();
+  if (!tabsFor(w).some(t => t.id === S.tab)) S.tab = 'week';   // this week does not cook on that day
   renderHead(); renderBanners(); renderTabs();
   $('#pinned').replaceChildren(...pinned());
   const body = S.tab === 'week' ? renderWeek(w) : S.tab === 'shop' ? renderShop(w) : renderCook(w, S.tab);
   $('#view').replaceChildren(...body);
   updateCounts();
   document.title = `Prep, ${w.title}`;
-  wantWake(COOK_TABS.includes(S.tab));
+  wantWake(isCookTab(S.tab));
 }
 const $ = s => document.querySelector(s);
 
